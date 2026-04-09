@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Boda de Daniel & Tamara</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(to bottom, #fcefee, #e8f5e9);
+  text-align: center;
+  color: #555;
+}
+
+h1 {
+  font-size: 3em;
+  color: #b5838d;
+}
+
+h2 {
+  color: #6d6875;
+}
+
+.section {
+  padding: 30px 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.9);
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 20px;
+  max-width: 500px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.boton {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 15px 25px;
+  background-color: #a8dadc;
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+}
+
+.boton:hover {
+  background-color: #87c5c8;
+}
+
+/* 🖼️ Imagen acuarela */
+.hero img {
+  width: 100%;
+  max-width: 600px;
+  border-bottom-left-radius: 40% 15%;
+  border-bottom-right-radius: 40% 15%;
+}
+
+/* contador */
+#contador {
+  font-size: 1.5em;
+  margin-top: 10px;
+}
+
+/* mapa */
+iframe {
+  border-radius: 15px;
+  width: 100%;
+  max-width: 500px;
+  height: 300px;
+  border: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- 🎨 ILUSTRACIÓN -->
+<div class="hero">
+  <img src="novios.png" alt="Novios en acuarela">
+</div>
+
+<h1>Daniel & Tamara</h1>
+<h2>¡Nos casamos! 💍</h2>
+
+<div class="section">
+
+  <!-- ⏳ CONTADOR -->
+  <div class="card">
+    <h2>Cuenta regresiva</h2>
+    <div id="contador"></div>
+  </div>
+
+  <div class="card">
+    <h2>Fecha</h2>
+    <p>5 de diciembre - 13:00</p>
+  </div>
+
+  <div class="card">
+    <h2>Lugar</h2>
+    <p>Hostería El Molino, Cuenca</p>
+
+    <iframe src="https://www.google.com/maps?q=Hosteria%20El%20Molino%20Cuenca&output=embed"></iframe>
+  </div>
+
+  <!-- RSVP -->
+  <div class="card">
+    <h2>Confirmación</h2>
+    <a class="boton" href="https://wa.me/593987305407?text=Hola%20Daniel%20y%20Tamara,%20confirmo%20mi%20asistencia%20a%20su%20boda">
+      Confirmar por WhatsApp
+    </a>
+  </div>
+
+</div>
+
+<script>
+const fechaBoda = new Date("December 5, 2026 13:00:00").getTime();
+
+setInterval(() => {
+  const ahora = new Date().getTime();
+  const diferencia = fechaBoda - ahora;
+
+  const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+  const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+  const minutos = Math.floor((diferencia / 1000 / 60) % 60);
+  const segundos = Math.floor((diferencia / 1000) % 60);
+
+  document.getElementById("contador").innerHTML =
+    dias + " días " + horas + "h " + minutos + "m " + segundos + "s ";
+}, 1000);
+</script>
+
+</body>
+</html>
